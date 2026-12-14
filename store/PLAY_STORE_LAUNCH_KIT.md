@@ -10,7 +10,7 @@ Update the fields shown in your Publish panel to match these exact values:
 
 - **App name:** `PurrMo` *(6 / 30 characters — replace `FlowMotion AI` before continuing)*
 - **Package name:** `com.aistudio.purrmo.ktnpqr` *(permanent once uploaded)*
-- **Release name:** `1.0.0` *(matches `versionName = "1.0.0"`, `versionCode = 1`)*
+- **Release name:** `1.0.1` *(matches `versionName = "1.0.1"`, `versionCode = 2`)*
 - **Default language:** English (United States) — `en-US`
 - **App or game:** App
 - **Pricing:** Free *(set in Play Console Pricing & Distribution — do not put the word "Free" in the app title)*
@@ -44,7 +44,16 @@ KEY FEATURES
 • Privacy-First Offline Architecture: Uses Android's zero-permission Photo Picker for video selection and requests no internet permission, analytics, or tracking SDKs. Everything renders locally on your device.
 ```
 
-### Release Notes / What's New (`1.0.0` — 368 / 500 chars)
+### Release Notes / What's New (`1.0.1` — 369 / 500 chars)
+```text
+PurrMo 1.0.1 — Android 15 & 16 Edge-to-Edge Polish:
+• Synced status bar & navigation bar icon contrast live when toggling Strawberry Milk Light and Velvet Berry Dark modes
+• Seamless 3-button navigation bar blending matching PurrMo's bottom bar
+• Full edge-to-edge dimmed backdrops on Render Progress & Clip Player modals
+• Smoother keyboard resizing for Custom FPS & Clip Rename
+```
+
+### Initial Release Notes (`1.0.0`)
 ```text
 Initial launch of PurrMo 1.0.0:
 • On-device dense optical-flow slow motion (0.5x, 0.25x, 0.125x) and high-FPS boost up to 240 fps + Custom FPS
@@ -105,6 +114,9 @@ Play Console will ask why PurrMo declares `FOREGROUND_SERVICE_MEDIA_PROCESSING` 
 
 ## 5. Closed Testing Tip (Personal Play Console Accounts)
 
-If your Play Console developer account was created after November 2023, Google Play requires **12 opted-in testers for 14 continuous days** in Closed Testing before unlocking Production. Your r/AlightMotion community is already excited to try PurrMo! Here's a ready-to-post invite once you create a Google Group or tester link:
+If your Play Console developer account was created after November 2023, Google Play requires **12 opted-in testers for 14 continuous days** in Closed Testing before unlocking Production. Here's a ready-to-post invite with your live links:
 
-> **PurrMo is heading to Google Play!** Google requires 12 closed testers for 14 days before public Play Store launch, so if you'd like automatic Play Store updates instead of sideloading APKs, join our quick closed test here: [Google Group / Opt-In Link]. Just install it and keep it on your phone for 14 days — thank you so much!
+> **PurrMo is heading to Google Play (1.78 MB)!** Google requires 12 closed testers for 14 days before public Play Store launch, so if you'd like automatic Play Store updates instead of sideloading APKs, join our quick 2-step closed test:
+> 1. Join the Google Group: https://groups.google.com/g/purrmo-testers
+> 2. Opt in & install on Google Play: https://play.google.com/apps/testing/com.aistudio.purrmo.ktnpqr
+> Just keep it installed on your phone for 14 days — thank you so much!

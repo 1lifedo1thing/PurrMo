@@ -87,6 +87,7 @@ fun RenderProgressDialog(
             dismissOnBackPress = true,
             dismissOnClickOutside = false,
             usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
         ),
     ) {
         BoxWithConstraints(

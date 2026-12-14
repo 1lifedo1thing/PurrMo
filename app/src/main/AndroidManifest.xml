@@ -32,6 +32,7 @@
             android:documentLaunchMode="never"
             android:maxRecents="1"
             android:resizeableActivity="true"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.PurrMo">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -583,7 +583,10 @@ private fun ClipDetailPlayerDialog(
 
     Dialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false),
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+        ),
     ) {
         BackHandler { onDismiss() }
         BoxWithConstraints(

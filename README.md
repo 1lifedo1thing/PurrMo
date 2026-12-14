@@ -11,10 +11,10 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-FFD8E6?style=for-the-badge&logo=kotlin&logoColor=361F2A&labelColor=8E5B72)](https://kotlinlang.org)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-FFE0D4?style=for-the-badge&logo=jetpackcompose&logoColor=361F2A&labelColor=E57A57)](https://developer.android.com/compose)
 [![OpenGL ES 3.0 Zero-Copy](https://img.shields.io/badge/Zero--Copy%20GPU-OpenGL%20ES%203.0-FDE4EC?style=for-the-badge&logo=opengl&logoColor=361F2A&labelColor=D84B7E)](https://www.khronos.org/opengles/)
-[![Up to 240 FPS](https://img.shields.io/badge/Output-Up%20to%20240%20FPS-FFD8E6?style=for-the-badge&logo=android&logoColor=361F2A&labelColor=D84B7E)](../../releases/latest)
-[![Lightweight APK](https://img.shields.io/badge/APK-~9%20MB-E9F5DB?style=for-the-badge&logo=android&logoColor=2B4022&labelColor=5E8B48)](../../releases/latest)
+[![Up to 240 FPS](https://img.shields.io/badge/Output-Up%20to%20240%20FPS-FFD8E6?style=for-the-badge&logo=android&logoColor=361F2A&labelColor=D84B7E)](#download-free-on-android-google-play)
+[![Play Store Size](https://img.shields.io/badge/Play%20Store-1.78%20MB-E9F5DB?style=for-the-badge&logo=googleplay&logoColor=2B4022&labelColor=5E8B48)](#download-free-on-android-google-play)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-F9C7D3?style=for-the-badge&logo=gnu&logoColor=361F2A&labelColor=8E5B72)](LICENSE)
-[![Free APK Download](https://img.shields.io/badge/Download-Free%20APK-D84B7E?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=361F2A)](../../releases/latest)
+[![Get it on Google Play](https://img.shields.io/badge/Google%20Play-Early%20Access-D84B7E?style=for-the-badge&logo=googleplay&logoColor=FFFFFF&labelColor=361F2A)](#download-free-on-android-google-play)
 
 <br />
 
@@ -24,14 +24,18 @@
 
 ---
 
-## Download Free on Android
+## Download Free on Android (Google Play)
 
-Anyone can install **PurrMo** (~9 MB) directly on their Android device (Android 7.0+ / API 24+) completely free — no subscriptions, no watermarks, no cloud uploads, and zero invasive storage permissions.
+Install **PurrMo** (**1.78 MB** on Google Play, Android 7.0+ / API 24+) completely free — no subscriptions, no ads, no watermarks, no cloud uploads, and zero invasive storage permissions.
 
-1. Open the **[Latest GitHub Release](../../releases/latest)** (always synced with the newest code & APK).
-2. Download **`PurrMo-latest.apk`** (or the latest tagged **`PurrMo-v*.apk`**) to your Android phone.
-3. Tap the downloaded `.apk` file and allow **Install unknown apps** if prompted.
+> **Help PurrMo launch publicly on Google Play!** Google Play requires **12 Early Access testers for 14 days** before opening the store page to everyone. Direct GitHub APK downloads are paused in favor of Google Play so every install counts toward public launch — and you get a smaller **1.78 MB** Play-verified build with automatic updates!
+
+1. **Join the PurrMo Testers Google Group:** Open **[groups.google.com/g/purrmo-testers](https://groups.google.com/g/purrmo-testers)** and click **Join group** (using the same Google account as your Play Store).
+2. **Opt in & Install from Google Play:** Open **[play.google.com/apps/testing/com.aistudio.purrmo.ktnpqr](https://play.google.com/apps/testing/com.aistudio.purrmo.ktnpqr)**, tap **Become a tester**, and install directly from the **[Google Play Store](https://play.google.com/store/apps/details?id=com.aistudio.purrmo.ktnpqr)**.
+3. **Keep PurrMo installed for 14 days** to help unlock the public Play Store launch — thank you so much!
 4. Launch **PurrMo**, pick any video (or **Share** / **Open With** straight from your Gallery or another app!), and weave silky slow-motion or high-FPS magic!
+
+*(Prefer to audit or compile yourself? PurrMo is 100% open-source GPLv3 — see [Building Locally](#building-locally) below.)*
 
 ---
 
@@ -183,13 +187,13 @@ Key GPU, Thermal, Codec & Android Lifecycle engineering details baked in:
 
 ---
 
-## Automated CI/CD & Free Releases
+## Automated CI/CD & Google Play Releases
 
-This repository includes a ready-to-run GitHub Actions workflow at **`.github/workflows/ci-release.yml`** that builds, tests, and publishes downloadable APKs automatically:
+This repository includes a ready-to-run GitHub Actions workflow at **`.github/workflows/ci-release.yml`** that builds, tests, lints, and keeps GitHub Releases synced with the **Google Play Early Access** distribution flow:
 
-### 1. Automatic Build, Test & Rolling Release on Every Push to `main`
+### 1. Automatic Build, Test & Release Notes Sync on Every Push to `main`
 - Sets up **JDK 21**, **Android SDK (API 36.1)**, and **Gradle 9.3.1** in headless CI mode.
-- Runs all **16 PurrMo unit test suites** plus **Android Lint (`lintDebug`)**:
+- Runs all **17 PurrMo unit test suites** plus **Android Lint (`lintDebug`)**:
   - `DenseOpticalFlowTest`
   - `ZeroCopyGpuConfigTest`
   - `RenderEngineAndThermalTest`
@@ -201,25 +205,25 @@ This repository includes a ready-to-run GitHub Actions workflow at **`.github/wo
   - `RenderQueueOperationsTest`
   - `SharedVideoIntentParserTest`
   - `RenderProgressTrackerTest`
+  - `ClipBenchmarkFormatterTest`
   - `FrameRateSchedulerTest`
   - `DeviceHardwareInspectorTest`
   - `StudioDesktopInputTest`
   - `ClipStorageSecurityTest`
   - `OpenSourceLicensesTest`
-- Packages the lightweight installable **`PurrMo-latest.apk`** (~9 MB) — plus versioned Play Store **`PurrMo-*.aab`** when signing secrets are set — with `SHA256SUMS.txt` checksums.
-- Cleanly refreshes the rolling **`latest`** tag and GitHub Release so the release date, commit SHA, source code archive, and APK always match the exact newest build.
+- Verifies the full Android build and cleanly refreshes the rolling **`latest`** GitHub Release pointing Android users directly to the **2-step Google Play Early Access** opt-in (pausing public sideload `.apk` uploads by default so installs count toward Google Play's 12-tester launch milestone).
 
 ### 2. Publishing a Permanent Versioned Release
 - **Option A — Push a version tag**:
   ```bash
-  git tag v1.0.0
-  git push origin v1.0.0
+  git tag v1.0.1
+  git push origin v1.0.1
   ```
 - **Option B — One-click manual release**:
-  Go to **GitHub → Actions → PurrMo Android CI & Free APK Release → Run workflow**, enter a tag like `v1.0.0`, keep **Publish a public GitHub Release** checked, and click **Run workflow**.
+  Go to **GitHub → Actions → PurrMo Android CI & Google Play Release → Run workflow**, enter a tag like `v1.0.1`, keep **Publish a public GitHub Release** checked (and leave **Also attach direct sideload APK** unchecked unless you explicitly want a direct GitHub APK asset), and click **Run workflow**.
 
 ### 3. Optional: Signed Production Release APK & Play Store AAB
-Even with zero secrets configured, CI publishes a ready-to-install APK immediately. When you're ready to publish a Play Store release with your own upload keystore, add these three secrets under **GitHub Repository → Settings → Secrets and variables → Actions**:
+When you want CI to also produce a locally signed release APK and `.aab` bundle via GitHub Actions, add these three secrets under **GitHub Repository → Settings → Secrets and variables → Actions**:
 
 | Secret Name | Description |
 | --- | --- |
@@ -236,7 +240,7 @@ Once configured, CI automatically builds an R8-minified signed **release APK** a
 Requires **JDK 21**, **Android SDK (compileSdk 36.1)**, and **Gradle 9.3.1**.
 
 ```bash
-# Run all 16 PurrMo unit test suites
+# Run all 17 PurrMo unit test suites
 gradle :app:testDebugUnitTest \
   --tests "com.example.DenseOpticalFlowTest" \
   --tests "com.example.ZeroCopyGpuConfigTest" \
@@ -249,6 +253,7 @@ gradle :app:testDebugUnitTest \
   --tests "com.example.RenderQueueOperationsTest" \
   --tests "com.example.SharedVideoIntentParserTest" \
   --tests "com.example.RenderProgressTrackerTest" \
+  --tests "com.example.ClipBenchmarkFormatterTest" \
   --tests "com.example.FrameRateSchedulerTest" \
   --tests "com.example.DeviceHardwareInspectorTest" \
   --tests "com.example.StudioDesktopInputTest" \

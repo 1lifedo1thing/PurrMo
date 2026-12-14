@@ -1,6 +1,7 @@
 package com.example
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,6 +51,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -69,10 +72,12 @@ import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.ClipRepository
@@ -122,6 +127,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            // Allow 3-button navigation bar to blend seamlessly with PurrMo's bottom bar
+            window.isNavigationBarContrastEnforced = false
+        }
         PurrMoNotifications.ensureChannels(this)
         // Only consume a share/view intent on fresh launch so screen rotation doesn't wipe edits
         handleIncomingIntent(intent, allowSharedVideo = savedInstanceState == null)
@@ -143,7 +152,15 @@ class MainActivity : ComponentActivity() {
             val openQueueSheet by openQueueSheetFlow.collectAsStateWithLifecycle()
             val incomingSharedVideo by incomingSharedVideoFlow.collectAsStateWithLifecycle()
 
-            PurrMoTheme(darkTheme = uiState.darkThemeEnabled) {
+            val view = LocalView.current
+            val darkThemeEnabled = uiState.darkThemeEnabled
+            SideEffect {
+                val insetsController = WindowCompat.getInsetsController(window, view)
+                insetsController.isAppearanceLightStatusBars = !darkThemeEnabled
+                insetsController.isAppearanceLightNavigationBars = !darkThemeEnabled
+            }
+
+            PurrMoTheme(darkTheme = darkThemeEnabled) {
                 PurrMoAppShell(
                     viewModel = viewModel,
                     uiState = uiState,
@@ -553,7 +570,8 @@ private fun PurrMoAppShell(
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(innerPadding),
+                    .padding(innerPadding)
+                    .consumeWindowInsets(innerPadding),
             ) {
                 if (useNavigationRail) {
                     NavigationRail(

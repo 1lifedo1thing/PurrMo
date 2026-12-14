@@ -89,7 +89,6 @@ fun AdaptivePurrSheet(
                     if (isDesktopModal) {
                         Modifier
                             .safeDrawingPadding()
-                            .imePadding()
                             .padding(horizontal = 24.dp, vertical = 16.dp)
                     } else {
                         Modifier
